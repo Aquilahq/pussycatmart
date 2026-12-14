@@ -9,9 +9,11 @@ export async function onRequestPost({request,env}) {
     const name=String(data.name||"").trim(), email=String(data.email||"").trim();
     if(data.website) return reply({ok:true});
     if(!name||name.length>100||email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||data.consent!==true) return reply({error:"Please enter your name and email and consent to updates."},400);
-    if(!env.RESEND_API_KEY||!env.SIGNUP_FROM) return reply({error:"Signup is temporarily unavailable."},503);
-    const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({from:env.SIGNUP_FROM,to:["aquilaconsulting@gmail.com"],subject:"Pussycat Mart Sign Up",text:`Name: ${name}\nEmail: ${email}\nConsent: Launch updates\nSubmitted: ${new Date().toISOString()}`})});
-    if(!response.ok) return reply({error:"Signup is temporarily unavailable. Please try again."},502);
+    const apiKey=String(env.RESEND_API_KEY||"").trim();
+    const sender=String(env.SIGNUP_FROM||"").trim();
+    if(!apiKey||!sender){console.error("signup_config_missing",{keyPresent:!!apiKey,senderPresent:!!sender});return reply({error:"Signup is temporarily unavailable.",code:"PCM_CONFIG"},503);}
+    const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${apiKey}`,"Content-Type":"application/json"},body:JSON.stringify({from:sender,to:["aquilaconsulting@gmail.com"],subject:"Pussycat Mart Sign Up",text:`Name: ${name}\nEmail: ${email}\nConsent: Launch updates\nSubmitted: ${new Date().toISOString()}`})});
+    if(!response.ok){console.error("signup_provider_rejected",{status:response.status});return reply({error:"Signup is temporarily unavailable. Please try again.",code:"PCM_MAIL_"+response.status},502);}
     return reply({ok:true});
-  } catch { return reply({error:"Unable to process signup."},400); }
+  } catch (error) { console.error("signup_exception",{type:error?.name||"Error"}); return reply({error:"Unable to process signup.",code:"PCM_EXCEPTION"},500); }
 }
