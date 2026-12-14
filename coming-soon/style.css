@@ -16,13 +16,13 @@ form{width:100%;max-width:720px}input:not([type=checkbox]),button{font-size:16px
 .sign-layer{display:block;width:100%;height:auto;transform-origin:50% 0;animation:sign-sway 13s ease-in-out infinite}
 @keyframes sign-sway{0%,38%,100%{transform:rotate(0deg)}11%{transform:rotate(.593deg)}27%{transform:rotate(-.593deg)}}
 }
-.motion-ready .text-reveal{display:block;left:22.1354167%;width:55.859375%;animation:reveal-finish 2s linear both}
+.motion-ready .text-reveal{display:block;left:22.1354167%;width:55.859375%;animation:reveal-finish 2.4s linear both}
 .coming-reveal{top:45.3703704%;height:20.6018519%}
-.tagline-reveal{top:70.7175926%;height:7.4074074%;animation-delay:.35s!important}
+.tagline-reveal{top:70.7175926%;height:7.4074074%;animation-duration:3.4s!important;animation-delay:.65s!important}
 .text-reveal img{position:absolute;inset:0;width:100%;height:100%}
-.reveal-letters{animation:fade-down 1.4s cubic-bezier(.2,.65,.3,1) both}
-.tagline-reveal .reveal-letters{animation-delay:.35s}
-@keyframes fade-down{from{opacity:0;transform:translateY(-5%)}to{opacity:1;transform:translateY(0)}}
+.reveal-letters{animation:fade-down 2s cubic-bezier(.42,0,.35,1) both}
+.tagline-reveal .reveal-letters{animation-duration:3s;animation-delay:.65s}
+@keyframes fade-down{from{opacity:0;transform:translateY(-9%)}to{opacity:1;transform:translateY(0)}}
 @keyframes reveal-finish{0%,99%{visibility:visible}100%{visibility:hidden}}
 .motion-toggle{position:absolute;right:10px;bottom:10px;padding:5px 9px;min-height:30px;line-height:1.2;border-radius:5px;font:11px system-ui,sans-serif;color:#68234f;background:#fff5e8e8;box-shadow:0 1px 3px #68234f33}
 .motion-toggle[hidden]{display:none}
